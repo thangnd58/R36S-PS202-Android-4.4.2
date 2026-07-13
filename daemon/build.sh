@@ -1,0 +1,1 @@
+arm-linux-gnueabi-gcc -static moused.c -o moused && adb root && adb shell su -c "mount -o remount,rw /system" && adb push ./moused /system/bin/moused && adb shell su -c "chown root:shell /system/bin/moused" && adb shell su -c "chmod 755 /system/bin/moused" && adb shell su -c "mount -o remount,ro /system" && adb shell sync
